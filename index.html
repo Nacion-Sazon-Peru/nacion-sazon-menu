@@ -1,58 +1,79 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nación Sazón | Menús</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14251f">
+<title>Nación Sazón | Menú digital</title>
+<meta name="description" content="Descubre las cartas de los restaurantes de Nación Sazón en el Aeropuerto Internacional Jorge Chávez.">
 <style>
-:root{--ink:#18211f;--muted:#68736e;--cream:#f6f4ef;--line:#e4e0d7;--gold:#b58b51}
-*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
-header{padding:42px 20px 30px;text-align:center;background:#172522;color:#fff}
-.kicker{letter-spacing:.28em;font-size:10px;color:#d5b77e;font-weight:700}
-h1{font-family:Georgia,serif;font-weight:400;letter-spacing:.08em;font-size:clamp(32px,6vw,54px);margin:14px 0 8px}
-.sub{color:#d9ded9;font-size:13px;letter-spacing:.12em}
-main{max-width:980px;margin:auto;padding:30px 18px 50px}
-.intro{text-align:center;margin:0 auto 26px}.intro h2{font:400 25px Georgia,serif;margin:0 0 8px}.intro p{color:var(--muted);font-size:14px;margin:0}
-.lang{display:flex;justify-content:center;gap:8px;margin:22px 0 28px}
-.lang button{border:1px solid #c9c3b8;background:transparent;padding:10px 18px;border-radius:30px;color:var(--ink);cursor:pointer}
-.lang button.active{background:#172522;color:#fff;border-color:#172522}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.card{background:#fff;border:1px solid var(--line);padding:23px 20px;border-radius:14px;min-height:155px;display:flex;flex-direction:column;justify-content:space-between}
-.num{font-size:10px;letter-spacing:.2em;color:var(--gold);font-weight:bold}
-.card h3{font:400 22px Georgia,serif;margin:13px 0 6px}
-.card p{font-size:12px;color:var(--muted);margin:0 0 16px}
-.links{display:flex;gap:8px;flex-wrap:wrap}
-.links a{display:inline-block;text-decoration:none;background:#172522;color:#fff;border-radius:5px;padding:9px 12px;font-size:12px}
-.links a.secondary{background:#f0eee8;color:#172522}
-.note{font-size:11px;color:var(--muted);text-align:center;margin:26px 0 0}
-footer{text-align:center;padding:18px;background:#172522;color:#cbd2cc;font-size:10px;letter-spacing:.15em}
-@media(max-width:520px){header{padding:34px 16px 25px}.card{min-height:140px}}
+:root{--forest:#14251f;--forest2:#20382f;--cream:#f5f2e9;--paper:#fff;--gold:#bd9a62;--goldlight:#e5d3ad;--ink:#202923;--muted:#68736b;--line:#e6e0d3;--shadow:0 18px 50px rgba(24,39,31,.09)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif}a{color:inherit}
+.topline{height:5px;background:linear-gradient(90deg,var(--gold),#e8d9b8,var(--gold))}
+header{position:relative;overflow:hidden;background:var(--forest);color:#fff;padding:24px 22px 72px}
+header:before,header:after{content:"";position:absolute;border:1px solid rgba(229,211,173,.18);border-radius:50%;pointer-events:none}
+header:before{width:460px;height:460px;right:-130px;top:-270px}header:after{width:300px;height:300px;right:-45px;top:-190px}
+.nav{max-width:1120px;margin:auto;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}
+.brandname{font:18px Georgia,serif;letter-spacing:.19em;color:#fff}
+.airport{font-size:9px;letter-spacing:.19em;color:#c9d1ca;text-align:right}
+.hero{max-width:1120px;margin:68px auto 0;position:relative;z-index:1;text-align:center}
+.eyebrow{color:var(--goldlight);font-size:10px;letter-spacing:.32em;text-transform:uppercase;font-weight:700}
+h1{font:400 clamp(42px,8vw,76px)/.98 Georgia,'Times New Roman',serif;letter-spacing:.07em;margin:18px 0 14px}
+.hero-sub{font:italic 18px Georgia,serif;color:#e2e5de;margin:0}.hero-rule{width:62px;height:1px;background:var(--gold);margin:25px auto 0}
+main{max-width:1120px;margin:-28px auto 0;padding:0 22px 72px;position:relative;z-index:2}
+.intro{background:var(--paper);border:1px solid rgba(189,154,98,.26);box-shadow:var(--shadow);padding:30px 28px 25px;text-align:center}
+.intro h2{font:400 27px Georgia,serif;margin:0 0 8px;color:var(--forest)}.intro p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
+.langbar{display:flex;align-items:center;justify-content:center;gap:8px;margin:22px 0 30px}
+.lang-label{font-size:9px;letter-spacing:.17em;color:var(--muted);margin-right:7px}
+.langbar button{appearance:none;border:1px solid #cfc7b8;background:transparent;color:var(--forest);padding:10px 17px;border-radius:2px;font-size:10px;letter-spacing:.12em;font-weight:700;cursor:pointer}
+.langbar button.active,.langbar button:hover{background:var(--forest);color:#fff;border-color:var(--forest)}
+.section-head{display:flex;align-items:end;justify-content:space-between;margin:0 0 14px}
+.section-head h2{font:400 25px Georgia,serif;color:var(--forest);margin:0}.section-head span{font-size:9px;letter-spacing:.18em;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{position:relative;overflow:hidden;min-height:245px;background:var(--paper);border:1px solid var(--line);padding:18px 20px 19px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .22s,box-shadow .22s,border-color .22s}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--gold)}
+.card-top{position:relative;z-index:1}.logo-frame{height:112px;background:#fff;border:1px solid #f0ede6;display:flex;align-items:center;justify-content:center;padding:10px 18px;margin-bottom:16px}
+.logo-frame img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.category{font-size:9px;letter-spacing:.2em;color:#987746;font-weight:700;text-transform:uppercase}
+.card h3{font:400 23px Georgia,serif;color:var(--forest);margin:7px 0 5px}
+.card p{font-size:12px;line-height:1.55;color:var(--muted);margin:0}
+.card-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px}
+.card-note{font-size:9px;letter-spacing:.08em;color:#8b918a}
+.actions{display:flex;gap:7px;flex-wrap:wrap}
+.menu-link{display:inline-flex;align-items:center;gap:9px;background:var(--forest);color:white;text-decoration:none;padding:11px 14px;font-size:10px;letter-spacing:.08em;font-weight:700;border:1px solid var(--forest);transition:.2s}
+.menu-link:after{content:"↗";font-size:14px;color:var(--goldlight)}.menu-link:hover{background:var(--forest2)}
+.menu-link.secondary{background:transparent;color:var(--forest)}.menu-link.secondary:after{color:#987746}
+.wide{grid-column:1/-1}.wide .logo-frame{height:100px}
+.notice{margin:22px 0 0;padding:14px 16px;border-left:2px solid var(--gold);background:rgba(255,253,248,.65);color:var(--muted);font-size:11px;line-height:1.6}
+footer{background:var(--forest);color:#d5ddd5;text-align:center;padding:30px 20px}
+.footer-brand{font:20px Georgia,serif;letter-spacing:.16em;color:#fff}.footer-sub{font-size:9px;letter-spacing:.2em;color:var(--goldlight);margin-top:9px}.footer-copy{font-size:10px;color:#aab7ad;margin-top:20px}
+[hidden]{display:none!important}
+@media(max-width:680px){header{padding:19px 18px 62px}.airport{font-size:8px;max-width:145px;line-height:1.5}.hero{margin-top:58px}.hero-sub{font-size:16px}main{padding:0 14px 48px}.intro{padding:25px 18px}.grid{grid-template-columns:1fr;gap:10px}.wide{grid-column:auto}.card{min-height:230px;padding:17px}.logo-frame{height:105px}.wide .logo-frame{height:105px}.section-head{align-items:center}.section-head span{font-size:8px}.lang-label{display:none}}
 </style>
 </head>
 <body>
-<header><div class="kicker">JORGE CHÁVEZ INTERNATIONAL AIRPORT</div><h1>NACIÓN SAZÓN</h1><div class="sub">A WORLD OF FLAVORS, ONE DESTINATION</div></header>
+<div class="topline"></div>
+<header>
+ <div class="nav"><div class="brandname">NACIÓN SAZÓN</div><div class="airport">JORGE CHÁVEZ<br>INTERNATIONAL AIRPORT</div></div>
+ <div class="hero"><div class="eyebrow">Sabores que acompañan tu viaje</div><h1>NACIÓN SAZÓN</h1><p class="hero-sub">A world of flavors, one destination.</p><div class="hero-rule"></div></div>
+</header>
 <main>
-<section class="intro"><h2>Explora nuestras cartas</h2><p>Elige tu restaurante y descubre su menú.</p></section>
-<div class="lang" aria-label="Idioma">
-<button class="active" id="esBtn" onclick="setLang('es')">ESPAÑOL</button>
-<button id="enBtn" onclick="setLang('en')">ENGLISH</button>
-</div>
-<section class="grid">
-<article class="card"><div><div class="num">01 / ASIAN KITCHEN</div><h3>KO Asian Kitchen</h3><p>Sabores asiáticos con personalidad.</p></div><div class="links"><a href="ko-asian-kitchen.pdf.pdf" target="_blank">Ver carta / View menu</a></div></article>
-<article class="card"><div><div class="num">02 / SANGUCHERÍA CRIOLLA</div><h3>La Lucha</h3><p>Tradición peruana para disfrutar.</p></div><div class="links"><a href="la-lucha.pdf" target="_blank">View menu</a><span class="note">Versión en inglés disponible</span></div></article>
-<article class="card"><div><div class="num">03 / POLLO A LA BRASA</div><h3>Tori</h3><p>El sabor del pollo a la brasa.</p></div><div class="links"><a href="tori-espanol.pdf" target="_blank" class="esLink">Ver carta</a><a href="tori-english.pdf" target="_blank" class="secondary enLink">View menu</a></div></article>
-<article class="card"><div><div class="num">04 / COCINA PERUANA</div><h3>Las Reyes</h3><p>Cocina peruana con carácter.</p></div><div class="links"><a href="las-reyes.pdf" target="_blank">Ver carta / View menu</a></div></article>
-<article class="card"><div><div class="num">05 / BURGERS</div><h3>Burger Boy</h3><p>Hamburguesas hechas al momento.</p></div><div class="links"><a burger-boy.pdf" target="_blank">Ver carta / View menu</a></div></article>
-</section>
-<p class="note">Los archivos se muestran en su formato original. La carta de La Lucha cargada corresponde a la versión en inglés.</p>
+ <section class="intro"><h2 id="introTitle">Una pausa, muchos sabores.</h2><p id="introText">Explora nuestras propuestas gastronómicas y elige tu próximo antojo.</p></section>
+ <div class="langbar" aria-label="Seleccionar idioma"><span class="lang-label">LANGUAGE / IDIOMA</span><button type="button" id="esBtn" class="active" aria-pressed="true">ESPAÑOL</button><button type="button" id="enBtn" aria-pressed="false">ENGLISH</button></div>
+ <div class="section-head"><h2 id="chooseTitle">Nuestros restaurantes</h2><span>05 CONCEPTOS · 01 DESTINO</span></div>
+ <section class="grid">
+  <article class="card"><div class="card-top"><div class="logo-frame"><img src="assets/ko-asian-kitchen.webp" alt="Logo KO Asian Kitchen"></div><div class="category">01 / Asian kitchen</div><h3>KO Asian Kitchen</h3><p data-es="Inspiración asiática, sabores intensos." data-en="Asian inspiration and bold flavors.">Inspiración asiática, sabores intensos.</p></div><div class="card-bottom"><span class="card-note">MENÚ · MENU</span><div class="actions"><a class="menu-link" href="ko-asian-kitchen.pdf">Ver carta / View menu</a></div></div></article>
+  <article class="card"><div class="card-top"><div class="logo-frame"><img src="assets/la-lucha.webp" alt="Logo La Lucha Sanguchería"></div><div class="category">02 / Sanguchería criolla</div><h3>La Lucha</h3><p data-es="Tradición peruana para disfrutar." data-en="A taste of Peruvian sandwich tradition.">Tradición peruana para disfrutar.</p></div><div class="card-bottom"><span class="card-note">MENU · ENGLISH</span><div class="actions"><a class="menu-link" href="la-lucha.pdf">View menu</a></div></div></article>
+  <article class="card"><div class="card-top"><div class="logo-frame"><img src="assets/tori.webp" alt="Logo Tori Pollería"></div><div class="category">03 / Pollo a la brasa</div><h3>Tori</h3><p data-es="El sabor que reúne a todos." data-en="The flavor that brings everyone together.">El sabor que reúne a todos.</p></div><div class="card-bottom"><span class="card-note">MENÚ · MENU</span><div class="actions"><a class="menu-link esLink" href="tori-espanol.pdf">Ver carta</a><a class="menu-link secondary enLink" href="tori-english.pdf" hidden>View menu</a></div></div></article>
+  <article class="card"><div class="card-top"><div class="logo-frame"><img src="assets/las-reyes.webp" alt="Logo Las Reyes by Isolina"></div><div class="category">04 / Cocina peruana</div><h3>Las Reyes</h3><p data-es="Recetas peruanas con carácter y tradición." data-en="Peruvian recipes rooted in tradition.">Recetas peruanas con carácter y tradición.</p></div><div class="card-bottom"><span class="card-note">MENÚ · MENU</span><div class="actions"><a class="menu-link" href="las-reyes.pdf">Ver carta / View menu</a></div></div></article>
+  <article class="card wide"><div class="card-top"><div class="logo-frame"><img src="assets/burger-boy.webp" alt="Logo Burger Boy"></div><div class="category">05 / Burgers</div><h3>Burger Boy</h3><p data-es="Hamburguesas para recargar energía antes de despegar." data-en="Burgers to refuel before take-off.">Hamburguesas para recargar energía antes de despegar.</p></div><div class="card-bottom"><span class="card-note">MENÚ · MENU</span><div class="actions"><a class="menu-link" href="burger-boy.pdf">Ver carta / View menu</a></div></div></article>
+ </section>
+ <p class="notice" id="notice">La carta de La Lucha disponible actualmente está en inglés. Los menús se muestran en sus archivos originales.</p>
 </main>
-<footer>NACIÓN SAZÓN · MENÚ DIGITAL</footer>
+<footer><div class="footer-brand">NACIÓN SAZÓN</div><div class="footer-sub">A WORLD OF FLAVORS, ONE DESTINATION</div><div class="footer-copy">JORGE CHÁVEZ INTERNATIONAL AIRPORT · MENÚ DIGITAL</div></footer>
 <script>
-function setLang(lang){
- document.getElementById('esBtn').classList.toggle('active',lang==='es');
- document.getElementById('enBtn').classList.toggle('active',lang==='en');
- document.querySelectorAll('.esLink').forEach(x=>x.style.display=lang==='es'?'inline-block':'none');
- document.querySelectorAll('.enLink').forEach(x=>x.style.display=lang==='en'?'inline-block':'none');
-}
-setLang('es');
+const esBtn=document.getElementById('esBtn'),enBtn=document.getElementById('enBtn');
+function setLanguage(lang){const en=lang==='en';document.documentElement.lang=lang;esBtn.classList.toggle('active',!en);enBtn.classList.toggle('active',en);esBtn.setAttribute('aria-pressed',String(!en));enBtn.setAttribute('aria-pressed',String(en));document.getElementById('introTitle').textContent=en?'A pause, many flavors.':'Una pausa, muchos sabores.';document.getElementById('introText').textContent=en?'Explore our food concepts and choose your next favorite.':'Explora nuestras propuestas gastronómicas y elige tu próximo antojo.';document.getElementById('chooseTitle').textContent=en?'Our restaurants':'Nuestros restaurantes';document.querySelectorAll('[data-es]').forEach(el=>el.textContent=el.dataset[lang]);document.querySelectorAll('.esLink').forEach(el=>el.hidden=en);document.querySelectorAll('.enLink').forEach(el=>el.hidden=!en);document.getElementById('notice').textContent=en?'The La Lucha menu currently available is in English. Menus are displayed in their original files.':'La carta de La Lucha disponible actualmente está en inglés. Los menús se muestran en sus archivos originales.'}
+esBtn.addEventListener('click',()=>setLanguage('es'));enBtn.addEventListener('click',()=>setLanguage('en'));setLanguage('es');
 </script>
 </body></html>
